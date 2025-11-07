@@ -16,10 +16,10 @@ const db = new sqlite3.Database(dbPath, (err) => {
 
 const name_making = (name1, name2) => {
 
-    const combo1 = ''
-    const combo2 = ''
-    const combo3 = ''
-    const combo4 = ''
+    const combo1 = name1 + name2
+    const combo2 = name2 + name1
+    const combo3 = name1[0] + name2.slice(1)
+    const combo4 = name2[0] + name1.slice(1)
 
     return [combo1, combo2, combo3, combo4]
 
@@ -49,12 +49,13 @@ app.get("/api/combine", (req, res) => {
         results:[]
     }
     // compute combinations (string manipulation)
-    const unordered_results = name_making(nameOne, nameTwo)
-
+    const object_results = name_making(nameOne, nameTwo).map((the_name, index), () => {
+       return {id:index, name:the_name, goodness:Math.round(Math.random()*50)/10}
+    })
     // create an array of results:
     //"results" : [{"id": 1, "name": "jobob", "goodness":0.1}]
     // probably could do a map funciton
-    result.results.push({id:1, name:nameOne, goodness:score})
+    result.results.push(...object_results)
 
 
     // send back the response with the data
