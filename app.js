@@ -14,7 +14,16 @@ const db = new sqlite3.Database(dbPath, (err) => {
     else console.log("Connected to database");
 });
 
-const name_making = () => {};
+const name_making = (name1, name2) => {
+
+    const combo1 = ''
+    const combo2 = ''
+    const combo3 = ''
+    const combo4 = ''
+
+    return [combo1, combo2, combo3, combo4]
+
+};
 
 db.serialize( () => {
 db.run(`
@@ -40,9 +49,11 @@ app.get("/api/combine", (req, res) => {
         results:[]
     }
     // compute combinations (string manipulation)
+    const unordered_results = name_making(nameOne, nameTwo)
 
     // create an array of results:
     //"results" : [{"id": 1, "name": "jobob", "goodness":0.1}]
+    // probably could do a map funciton
     result.results.push({id:1, name:nameOne, goodness:score})
 
 
